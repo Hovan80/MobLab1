@@ -1,0 +1,58 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://xamarin.com/schemas/2014/forms"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Lab1.Views.AddBook"
+             Title="Добавление книги">
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <Style x:Key="labelStyle" TargetType="Label">
+                <Setter Property="TextColor" Value="Black"></Setter>
+                <Setter Property="FontAttributes" Value="None"></Setter>
+                <Setter Property="FontSize" Value="20"></Setter>
+            </Style>
+            <Style x:Key="entryStyle" TargetType="Entry">
+                <Setter Property="PlaceholderColor" Value="gray" />
+                <Setter Property="TextColor" Value="Black" />
+            </Style>
+        </ResourceDictionary>
+    </ContentPage.Resources>
+    <ScrollView>
+        <StackLayout Padding="20" Spacing="20">
+
+            <StackLayout Spacing="1">
+                <Label Text="Название книги" Style="{StaticResource labelStyle}"/>
+                <Entry x:Name="titleEntry" Placeholder="Введите название" Style="{StaticResource entryStyle}"/>
+            </StackLayout>
+
+            <StackLayout>
+                <Label Text="Автор" Style="{StaticResource labelStyle}"/>
+                <Entry x:Name="authorEntry" Placeholder="Введите автора" Style="{StaticResource entryStyle}"/>
+            </StackLayout>
+
+            <StackLayout>
+                <Label Text="Жанр" Style="{StaticResource labelStyle}"/>
+                <Entry x:Name="genreEntry" Placeholder="Введите жанр" Style="{StaticResource entryStyle}"/>
+            </StackLayout>
+
+            <StackLayout>
+                <Label Text="Год издания" FontSize="20" Style="{StaticResource labelStyle}"/>
+                <Entry x:Name="yearEntry" Placeholder="Введите год" Keyboard="Numeric" Style="{StaticResource entryStyle}"/>
+            </StackLayout>
+
+            <StackLayout>
+                <Label Text="Количество страниц" FontSize="20" Style="{StaticResource labelStyle}"/>
+                <Entry x:Name="pageCountEntry" Placeholder="Введите количество" Keyboard="Numeric" Style="{StaticResource entryStyle}"/>
+            </StackLayout>
+            
+
+            <Button Text="Добавить книгу"
+                    BackgroundColor="LightSeaGreen"
+                    TextColor="White"
+                    FontAttributes="Bold"
+                    FontSize="15"
+                    CornerRadius="10"
+                    Clicked="AddButton_Clicked"/>
+        </StackLayout>
+    </ScrollView>
+
+</ContentPage>

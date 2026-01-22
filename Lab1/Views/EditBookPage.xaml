@@ -1,0 +1,67 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://xamarin.com/schemas/2014/forms"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Lab1.Views.EditBookPage"
+             Title="Редактирование книги">
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <Style x:Key="labelStyle" TargetType="Label">
+                <Setter Property="FontAttributes" Value="Bold" />
+                <Setter Property="TextColor" Value="Black" />
+                <Setter Property="FontSize" Value="20" />
+            </Style>
+            <Style x:Key="buttonBaseStyle" TargetType="Button">
+                <Setter Property="CornerRadius" Value="10" />
+                <Setter Property="Padding" Value="10" />
+                <Setter Property="FontAttributes" Value="Bold" />
+                <Setter Property="FontSize" Value="20" />
+            </Style>
+            <Style x:Key="entryStyle" TargetType="Entry">
+                <Setter Property="PlaceholderColor" Value="gray" />
+                <Setter Property="TextColor" Value="Black" />
+            </Style>
+        </ResourceDictionary>
+    </ContentPage.Resources>
+    <ContentPage.Content>
+        <ScrollView>
+            <StackLayout Padding="20" Spacing="20">
+
+                <StackLayout>
+                    <Label Text="Название книги" Style="{StaticResource labelStyle}" />
+                    <Entry x:Name="titleEntry" Style="{StaticResource entryStyle}"/>
+                </StackLayout>
+
+                <StackLayout>
+                    <Label Text="Автор" Style="{StaticResource labelStyle}"/>
+                    <Entry x:Name="authorEntry" Style="{StaticResource entryStyle}"/>
+                </StackLayout>
+
+                <StackLayout>
+                    <Label Text="Жанр" Style="{StaticResource labelStyle}"/>
+                    <Entry x:Name="genreEntry" Style="{StaticResource entryStyle}"/>
+                </StackLayout>
+
+                <StackLayout>
+                    <Label Text="Год издания" Style="{StaticResource labelStyle}"/>
+                    <Entry x:Name="yearEntry" Keyboard="Numeric" Style="{StaticResource entryStyle}"/>
+                </StackLayout>
+
+                <StackLayout>
+                    <Label Text="Количество страниц" Style="{StaticResource labelStyle}"/>
+                    <Entry x:Name="pageCountEntry" Keyboard="Numeric" Style="{StaticResource entryStyle}"/>
+                </StackLayout>
+
+
+                <Button Text="Сохранить"
+                    Style="{StaticResource buttonBaseStyle}"
+                    BackgroundColor="LightGreen"
+                    Clicked="SaveButton_Clicked"/>
+
+                <Button Text="Отмена"
+                    Style="{StaticResource buttonBaseStyle}"
+                    BackgroundColor="OrangeRed"
+                    Clicked="CancelButton_Clicked"/>
+            </StackLayout>
+        </ScrollView>
+    </ContentPage.Content>
+</ContentPage>
